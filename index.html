@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100b24">
+<title>Our Little Universe | Ankit & Deepika</title>
+<style>
+:root{--bg:#100b24;--ink:#fff8ff;--muted:#d7c8ec;--pink:#ffc6ec;--lav:#c9b4ff;--glass:rgba(255,255,255,.085);--line:rgba(255,255,255,.16)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 20% 10%,#42256c 0,transparent 36%),radial-gradient(ellipse at 85% 45%,#35215f 0,transparent 34%),linear-gradient(160deg,#100b24,#17102f 55%,#0b1027);color:var(--ink);font-family:Georgia,"Times New Roman",serif;overflow-x:hidden}
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.8}
+main,header,footer{position:relative;z-index:1}
+header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:13px 6%;background:rgba(13,8,30,.58);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08);z-index:5}
+.brand{font-size:14px;letter-spacing:2px;color:#f5d7ff}
+nav{display:flex;gap:18px}nav a{font:12px Arial,sans-serif;color:#e8ddf7;text-decoration:none}
+nav a:hover{color:var(--pink)}
+section{padding:88px 20px;max-width:950px;margin:auto;scroll-margin-top:55px}
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:110px}
+.eyebrow{font:11px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#e4caff}
+h1{font-size:clamp(43px,11vw,88px);line-height:.98;margin:18px 0 12px;font-weight:normal;text-shadow:0 0 34px #c99aff66}
+h1 span{display:block;color:var(--pink);font-style:italic}
+.subtitle{max-width:520px;color:var(--muted);font-size:17px;line-height:1.7}
+.orbit{width:190px;height:190px;border:1px solid #e8caff55;border-radius:50%;margin:26px auto;position:relative;display:grid;place-items:center;box-shadow:0 0 55px #b98aff22,inset 0 0 35px #b98aff18}
+.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #e8caff33;border-radius:50%;transform:rotate(-28deg)}
+.orbit:before{width:250px;height:75px}.orbit:after{width:275px;height:100px;transform:rotate(38deg)}
+.moon{font-size:66px;filter:drop-shadow(0 0 20px #ffe0ff)}
+button,.button{border:1px solid #f7d5f0aa;background:linear-gradient(135deg,#d7b4ff,#f6bfe7);color:#271638;padding:14px 23px;border-radius:30px;font: bold 13px Arial,sans-serif;cursor:pointer;text-decoration:none;box-shadow:0 8px 30px #d79df533;transition:.2s}
+button:hover,.button:hover{transform:translateY(-2px);box-shadow:0 12px 35px #d79df566}
+.scroll{margin-top:35px;color:#bdaed4;font:11px Arial,sans-serif;letter-spacing:2px}
+.section-kicker{text-align:center;color:#e5caff;font:11px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase}
+h2{text-align:center;font-size:clamp(30px,7vw,48px);font-weight:normal;margin:12px 0 16px}
+.intro{text-align:center;color:var(--muted);line-height:1.8;max-width:620px;margin:0 auto 34px;font-size:16px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:23px 20px;backdrop-filter:blur(8px);min-height:180px}
+.card .emoji{font-size:29px}.card h3{font-size:20px;font-weight:normal;margin:13px 0 8px;color:#ffe1f4}.card p{font:14px/1.7 Arial,sans-serif;color:var(--muted);margin:0}
+.timeline{max-width:650px;margin:35px auto 0;position:relative}
+.timeline:before{content:"";position:absolute;left:17px;top:5px;bottom:5px;width:1px;background:linear-gradient(#e7baff,#f5bce0,transparent)}
+.event{position:relative;padding:0 0 28px 52px}
+.dot{position:absolute;left:10px;top:4px;width:15px;height:15px;border-radius:50%;background:#f3c4f0;box-shadow:0 0 18px #efb7ff}
+.event h3{font-size:21px;font-weight:normal;margin:0 0 7px;color:#ffe1f4}
+.event p{font:14px/1.7 Arial,sans-serif;color:var(--muted);margin:0}
+.qualities{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px}
+.quality{text-align:center;padding:23px 12px;border-radius:18px;background:linear-gradient(145deg,#ffffff14,#ffffff06);border:1px solid var(--line);color:#ffe2f4;font-size:17px;line-height:1.5}
+.quality span{display:block;font-size:28px;margin-bottom:10px}
+.letter-wrap{max-width:650px;margin:30px auto 0;padding:12px;border:1px solid #f1c7ed66;border-radius:24px;background:#ffffff09}
+.envelope{padding:32px 24px;text-align:center;border-radius:16px;background:linear-gradient(145deg,#39265b,#241b45);min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.envelope .seal{font-size:42px;margin-bottom:12px}
+.letter{display:none;text-align:left;padding:28px 23px;background:#fff5fb;color:#49334f;border-radius:14px;font-size:17px;line-height:1.85;white-space:pre-line}
+.letter.show{display:block;animation:appear .8s ease}
+.signature{display:block;text-align:right;margin-top:24px;color:#875c91;font-style:italic}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.final{text-align:center;padding-bottom:110px}
+.final-heart{font-size:54px;animation:pulse 1.8s infinite}
+@keyframes pulse{50%{transform:scale(1.13);filter:drop-shadow(0 0 18px #ff9edb)}}
+footer{text-align:center;padding:22px;color:#a99abb;font:11px Arial,sans-serif;letter-spacing:1px}
+#musicNote{font:11px Arial,sans-serif;color:#cbb9e4;margin-top:12px}
+@media(max-width:650px){header{padding:12px 4%}.brand{font-size:11px}nav{gap:10px}nav a{font-size:10px}section{padding:76px 18px}.cards{grid-template-columns:1fr}.card{min-height:0}.qualities{grid-template-columns:1fr}.quality{padding:17px}.orbit{margin:25px auto 32px}.subtitle{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+<header><div class="brand">✦ OUR LITTLE UNIVERSE</div><nav><a href="#story">STORY</a><a href="#memories">MEMORIES</a><a href="#letter">LETTER</a></nav></header>
+<main>
+<section class="hero" id="home">
+  <div class="eyebrow">DECEMBER 25 · ONE YEAR OF US</div>
+  <div class="orbit"><div class="moon">☾</div></div>
+  <h1>Our Little <span>Universe</span></h1>
+  <p class="subtitle">For Deepika, my Rasmalai 🎀<br>One year, countless little moments, and a story that means the world to me.</p>
+  <a class="button" href="#story">Enter our universe ♡</a>
+  <div class="scroll">SCROLL TO EXPLORE ↓</div>
+</section>
+<section id="story">
+  <div class="section-kicker">CHAPTER ONE</div><h2>Where it all began</h2>
+  <p class="intro">Every beautiful story has a beginning. Ours started with a conversation, grew through little moments, and became something I never want to take for granted.</p>
+  <div class="cards">
+    <article class="card"><div class="emoji">💬</div><h3>Our first conversation</h3><p>A simple conversation that became the beginning of something so special.</p></article>
+    <article class="card"><div class="emoji">🌷</div><h3>Our first meet</h3><p>The day an online story became a real-life memory. A moment worth keeping close.</p></article>
+    <article class="card"><div class="emoji">🪔</div><h3>Durga Puja</h3><p>A festival, little memories, and moments together that made the season extra special.</p></article>
+  </div>
+</section>
+<section id="memories">
+  <div class="section-kicker">CHAPTER TWO</div><h2>Little things I adore</h2>
+  <p class="intro">Sometimes it's not one big thing. It's all the little things that make someone feel like home.</p>
+  <div class="qualities">
+    <div class="quality"><span>💗</span>Your love for me</div>
+    <div class="quality"><span>😊</span>Your beautiful smile</div>
+    <div class="quality"><span>🫶</span>Your support and care</div>
+  </div>
+</section>
+<section id="letter">
+  <div class="section-kicker">A LITTLE SECRET</div><h2>Something from my heart</h2>
+  <p class="intro">I kept a little letter here, just for you. Tap the envelope when you're ready. 💌</p>
+  <div class="letter-wrap">
+    <div class="envelope" id="envelope">
+      <div class="seal">💌</div><p style="color:#f9e5ff;line-height:1.6">To my pretty girl,<br>Deepika — my Rasmalai 🎀</p>
+      <button id="openLetter">Open your letter ♡</button>
+    </div>
+    <div class="letter" id="letterText">I really love you so much, my pretty girl. ❤️
+
+I'm sorry for every single mistake of mine. I know I won't always get everything right, but I promise to keep learning, understanding you, and treating what we have with care.
+
+Thank you for your love, your smile, your support, and the way you care for me. These little things mean more to me than I can explain.
+
+I hope we keep making memories, laughing together, supporting each other, and choosing kindness through every chapter ahead.
+
+I promise hum hamesha aise hi saath rahenge. 🎀
+
+<span class="signature">With all my love,<br>Ankit ♡</span></div>
+  </div>
+</section>
+<section class="final">
+  <div class="final-heart">💜</div><div class="section-kicker">TO ANOTHER CHAPTER</div>
+  <h2>Happy First Anniversary,<br>Deepika ♡</h2>
+  <p class="intro">Out of all the stars in this universe, I'm grateful our paths crossed.<br>Here's to our story, one little moment at a time.</p>
+  <div style="font-size:23px;color:#f7c7ed">Ankit & Deepika · 25.12.2026</div>
+</section>
+</main>
+<footer>MADE WITH LOVE, JUST FOR DEEPIKA 🎀 · OUR LITTLE UNIVERSE</footer>
+<script>
+const canvas=document.getElementById('stars'),ctx=canvas.getContext('2d');let w,h,stars=[];
+function resize(){w=canvas.width=innerWidth*devicePixelRatio;h=canvas.height=innerHeight*devicePixelRatio;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';stars=Array.from({length:Math.min(150,Math.floor(innerWidth/5))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.5+.3,a:Math.random()*.7+.2,s:Math.random()*.012+.003}))}
+function draw(){ctx.clearRect(0,0,w,h);for(const p of stars){p.a+=p.s;if(p.a>.95||p.a<.15)p.s*=-1;ctx.beginPath();ctx.arc(p.x,p.y,p.r*devicePixelRatio,0,Math.PI*2);ctx.fillStyle=`rgba(255,231,255,${p.a})`;ctx.fill()}requestAnimationFrame(draw)}
+addEventListener('resize',resize);resize();draw();
+document.getElementById('openLetter').addEventListener('click',()=>{document.getElementById('letterText').classList.add('show');document.getElementById('envelope').style.display='none';});
+</script>
+</body>
+</html>
